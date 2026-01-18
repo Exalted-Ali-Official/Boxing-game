@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚠️ CRITICAL_SYSTEM_ERROR</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: 'Courier New', monospace; margin: 0; overflow: hidden; user-select: none; }
+        #terminal { height: 100vh; overflow-y: scroll; padding: 15px; font-size: 10px; line-height: 1.2; }
+        .red { color: #ff0000; font-weight: bold; }
+        
+        /* Fake System Notification */
+        #system-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; color: #000; width: 80%; border-radius: 12px; padding: 20px; display: none; z-index: 9999; box-shadow: 0 0 20px rgba(255,0,0,0.5); }
+        .btn-row { display: flex; justify-content: space-around; margin-top: 20px; color: #007AFF; font-weight: bold; }
+
+        /* Loading Screen */
+        #loading-screen { position: fixed; top:0; left:0; width:100%; height:100%; background:#000; display:none; flex-direction:column; justify-content:center; align-items:center; z-index: 10000; }
+        .progress-container { width: 80%; border: 1px solid #0f0; height: 10px; margin-top: 20px; }
+        #bar { width: 0%; height: 100%; background: #0f0; }
+
+        /* Final Reveal */
+        #reveal { position: fixed; top:0; left:0; width:100%; height:100%; background:#000; display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white; padding:20px; z-index: 10001; }
+    </style>
+</head>
+<body onclick="initiateExploit()">
+
+    <div id="terminal">
+        <div style="background:#0f0; color:#000; font-weight:bold; text-align:center;">[ iblamemali_x CORE_INJECTOR v11 ]</div>
+        <div id="log-content" style="margin-top:10px;">TAP TO INITIATE SYSTEM DIAGNOSTIC...</div>
+    </div>
+
+    <div id="system-dialog">
+        <p style="font-size: 16px; margin:0;"><b>System UI isn't responding</b></p>
+        <div class="btn-row">
+            <span onclick="startRemoval()">Restart</span>
+            <span onclick="startRemoval()">Close</span>
+        </div>
+    </div>
+
+    <div id="loading-screen">
+        <p class="red" style="font-size: 18px;">PERMANENTLY REMOVING ALL DATA...</p>
+        <div class="progress-container"><div id="bar"></div></div>
+        <p id="percent">0%</p>
+        <p style="font-size: 10px; color: #444;">Encrypted via @iblamemali_x</p>
+    </div>
+
+    <div id="reveal">
+        <h1 style="color:#0f0; font-size:40px;">GG WP! 💀</h1>
+        <h2 style="letter-spacing: 5px;">YOU'VE BEEN PWNED</h2>
+        <p style="color:#888;">Your device is safe. This was a 40s premium exploit by</p>
+        <h1 style="color:red; text-shadow: 0 0 10px red;">ALI (iblamemali_x)</h1>
+        <button onclick="location.reload()" style="background:none; border:1px solid #0f0; color:#0f0; padding:10px 20px; margin-top:20px;">Exit Session</button>
+    </div>
+
+    <script>
+        // No Back Button Block [cite: 2026-01-18]
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() { window.history.go(1); };
+
+        let started = false;
+        const logContent = document.getElementById('log-content');
+        const terminal = document.getElementById('terminal');
+
+        function initiateExploit() {
+            if(started) return;
+            started = true;
+            logContent.innerHTML = "";
+            
+            // Phase 1: High Speed Loops (12 seconds)
+            let i = 0;
+            const logInterval = setInterval(() => {
+                const msgs = ["Bypassing kernel...", "Root_Access: OK", "Fetching IMEI...", "Gallery Mirroring...", "iblamemali_x connecting...", "Wiping cache...", "Extracting SMS...", "IP_Leaked: 103.14.xx", "CPU_Overload: 99%"];
+                const p = document.createElement('div');
+                p.innerText = ">> " + msgs[i % msgs.length];
+                if(i % 5 === 0) p.className = "red";
+                logContent.appendChild(p);
+                
+                // Auto-scroll to bottom [cite: 2025-11-09]
+                terminal.scrollTop = terminal.scrollHeight;
+                
+                i++;
+                if(i > 150) { // Fast speed loops
+                    clearInterval(logInterval);
+                    document.getElementById('system-dialog').style.display = 'block';
+                }
+            }, 80); 
+        }
+
+        function startRemoval() {
+            document.getElementById('system-dialog').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'flex';
+            
+            // Phase 2: Data Removal (16 seconds)
+            let p = 0;
+            const pInterval = setInterval(() => {
+                p++;
+                document.getElementById('bar').style.width = p + "%";
+                document.getElementById('percent').innerText = p + "%";
+                if(p >= 100) {
+                    clearInterval(pInterval);
+                    showReveal();
+                }
+            }, 160); // Total ~16 seconds
+        }
+
+        function showReveal() {
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('reveal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
